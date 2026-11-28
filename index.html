@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>313 Tech</title>
+  <meta name="description" content="313 Tech builds free, private technology that helps Muslims guard their time and remember Allah.">
+  <meta name="theme-color" content="#0d1210">
+  <meta property="og:title" content="313 Tech">
+  <meta property="og:description" content="Free, private technology that helps Muslims guard their time and remember Allah.">
+  <link rel="icon" href="/assets/img/ismah-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    .hero { padding: clamp(48px, 7vw, 88px) 0 clamp(60px, 8vw, 100px); position: relative; }
+    .hero-grid { display: grid; gap: 48px; align-items: center; grid-template-columns: 1.2fr 1fr; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero h1 .accent { color: var(--green); }
+    .hero .lead { margin: 24px 0 34px; }
+    .emblem {
+      position: relative; aspect-ratio: 1; width: min(420px, 100%); margin-inline: auto;
+      display: grid; place-items: center;
+    }
+    .emblem svg.star { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .emblem .spin { animation: spin 90s linear infinite; transform-origin: 50% 50%; }
+    .emblem .spin-rev { animation: spin 140s linear infinite reverse; transform-origin: 50% 50%; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .emblem .spin, .emblem .spin-rev { animation: none; } }
+    .emblem .emblem-logo { position: relative; width: min(82px, 20%); height: auto; }
+    .why-313 { max-width: 760px; margin-inline: auto; text-align: center; display: grid; gap: 18px; }
+    .why-313 p { color: var(--muted); font-size: 1.1rem; }
+    .project {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0; overflow: hidden; padding: 0;
+      text-decoration: none; transition: transform .3s, border-color .3s;
+    }
+    .project:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--green) 50%, var(--line)); }
+    .project .body { padding: clamp(28px, 5vw, 52px); display: grid; gap: 16px; align-content: center; }
+    .project .art {
+      background: radial-gradient(circle at 50% 40%, var(--glow), transparent 65%), var(--surface-2);
+      display: grid; place-items: center; min-height: 300px; border-left: 1px solid var(--line);
+    }
+    .project .art img { width: 110px; }
+    .project .ar { font-size: 2.2rem; color: var(--gold); line-height: 1.4; justify-self: start; }
+    .pill { display: inline-flex; width: fit-content; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); }
+    .arrow { color: var(--green); font-weight: 600; }
+    @media (max-width: 760px) { .project { grid-template-columns: 1fr; } .project .art { border-left: 0; border-top: 1px solid var(--line); min-height: 220px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="pattern" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/"><img class="brand-logo" src="/assets/img/313-tech-brand-logo.svg" alt="313 Tech"></a>
+      <nav class="nav" aria-label="Main">
+        <a class="hide-sm" href="#principles">Principles</a>
+        <a href="/ismah/">Ismah</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">313 Tech</span>
+          <h1 style="margin-top:18px">Technology that brings you <span class="accent">back to Allah</span>.</h1>
+          <p class="lead">We build free, private tools that help Muslims guard their time, their eyes and their hearts. No ads. No tracking. Made for the sake of Allah alone.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/ismah/">Meet Ismah</a>
+            <a class="btn btn-ghost" href="#principles">How we work</a>
+          </div>
+        </div>
+        <div class="emblem reveal" aria-hidden="true">
+          <svg class="star" viewBox="0 0 400 400" fill="none">
+            <g class="spin" stroke="var(--gold)" stroke-opacity=".55" stroke-width="1.2">
+              <rect x="80" y="80" width="240" height="240" rx="6"/>
+              <rect x="80" y="80" width="240" height="240" rx="6" transform="rotate(45 200 200)"/>
+            </g>
+            <g class="spin-rev" stroke="var(--green)" stroke-opacity=".45" stroke-width="1">
+              <circle cx="200" cy="200" r="186"/>
+              <rect x="120" y="120" width="160" height="160" transform="rotate(22.5 200 200)"/>
+              <rect x="120" y="120" width="160" height="160" transform="rotate(67.5 200 200)"/>
+            </g>
+          </svg>
+          <img class="emblem-logo" src="/assets/img/brand-logo.svg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap why-313 reveal">
+        <span class="eyebrow" style="justify-self:center">Why 313</span>
+        <h2>A small group, sincere intention.</h2>
+        <p>At Badr, 313 believers stood with little in their hands and full trust in Allah. We take the number as a reminder: the work is ours to do sincerely; the result is from Allah.</p>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Principles</span>
+          <h2>What everything we build keeps to.</h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+            <h3>For the sake of Allah</h3>
+            <p>Built as an act of worship, not a business. Free to use, with nothing to sell you.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <h3>Private by design</h3>
+            <p>Your data stays on your phone. No accounts, no analytics, no ads, no selling.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Your time is an amanah</h3>
+            <p>We design to give your time back, not to keep you scrolling. Less screen, more remembrance.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+            <h3>Rooted in the Sunnah</h3>
+            <p>Authentic adhkar, verses and hadith with their sources, presented with care.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3>Honest about what we do</h3>
+            <p>Every permission is explained in plain words: what it does, and what it never does.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg></div>
+            <h3>Crafted with ihsan</h3>
+            <p>Beautiful, calm and well made, because excellence is part of the deen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our work</span>
+          <h2>Projects</h2>
+        </div>
+        <a class="card project reveal" href="/ismah/">
+          <div class="body">
+            <span class="pill">Android · In testing</span>
+            <span class="ar" lang="ar">عِصْمَة</span>
+            <h3 style="font-size:1.8rem">Ismah</h3>
+            <p>An Islamic app lock. Before a distracting app opens, Ismah asks for a short moment of Dhikr, turning screen time into remembrance.</p>
+            <span class="arrow">See Ismah →</span>
+          </div>
+          <div class="art"><img src="/assets/img/ismah-logo.svg" alt=""></div>
+        </a>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="support reveal">
+          <span class="eyebrow">Take part</span>
+          <h2>Want to be part of this work?</h2>
+          <p class="lead">Everything we make is free. If you would like to share in the reward of building it, with your dua, your skills or your wealth, you are welcome.</p>
+          <a class="btn btn-primary" href="/support/">Ways to support</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>© <span data-year></span> 313 Tech · Made for the sake of Allah</span>
+      <nav aria-label="Footer">
+        <a href="/ismah/">Ismah</a>
+        <a href="/ismah/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+        <a href="mailto:support@313tech.org">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

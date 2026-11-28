@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ismah · 313 Tech</title>
+  <meta name="description" content="Ismah is an Islamic app lock for Android. Before a distracting app opens, it asks for a short moment of Dhikr. Free, offline, no ads, no tracking.">
+  <meta name="theme-color" content="#0d1210">
+  <meta property="og:title" content="Ismah: turn screen time into Dhikr">
+  <meta property="og:description" content="An Islamic app lock for Android. Free, offline, no ads, no tracking.">
+  <link rel="icon" href="/assets/img/ismah-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    .hero { padding: clamp(64px, 10vw, 120px) 0 clamp(60px, 9vw, 100px); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero .ar-title { font-size: clamp(2rem, 4.5vw, 2.8rem); color: var(--gold); line-height: 1.3; }
+    .hero h1 { margin-top: 8px; }
+    .hero h1 .accent { color: var(--green); }
+    .hero .lead { margin: 24px 0 32px; }
+    .note { font-size: 0.88rem; color: var(--soft); margin-top: 14px; }
+
+    /* ---- Phone demo ---- */
+    .stage { position: relative; display: grid; place-items: center; }
+    .stage::before {
+      content: ""; position: absolute; width: 120%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, var(--glow), transparent 62%); z-index: -1;
+    }
+    .phone {
+      --sheet: 0; --feed: 0; --done: 0;
+      position: relative; width: min(290px, 78vw); aspect-ratio: 9 / 18.5;
+      border-radius: 44px; padding: 12px; background: #0a0d0c;
+      box-shadow: 0 40px 80px -30px rgba(0,0,0,.6), inset 0 0 0 2px #2a332e;
+    }
+    .screen { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #121815; }
+    .notch { position: absolute; top: 10px; left: 50%; translate: -50% 0; width: 70px; height: 20px; border-radius: 12px; background: #0a0d0c; z-index: 5; }
+    .home { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 18px; padding: 70px 26px; align-content: start; }
+    .home span { aspect-ratio: 1; border-radius: 26%; background: #26302b; }
+    .home span:nth-child(3n+2) { background: #2d3833; }
+    .home span.target { background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); transition: transform .15s; }
+    .phone.app-pressed .home span.target { transform: scale(.86); }
+    .feed { position: absolute; inset: 0; background: #f3f5f4; opacity: var(--feed); padding: 46px 18px; display: grid; gap: 16px; align-content: start; }
+    .feed i { display: block; height: 150px; border-radius: 16px; background: #e0e6e2; }
+    .feed b { display: block; height: 12px; width: 55%; border-radius: 8px; background: #d5ddd9; }
+    .sheet {
+      position: absolute; inset: 0; background: #1b2420; display: grid; justify-items: center; align-content: center; gap: 22px;
+      transform: translateY(calc((1 - var(--sheet)) * 100%));
+    }
+    .sheet .ar { font-size: 2.1rem; color: #ecf3ef; }
+    .ring { position: relative; width: 132px; height: 132px; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring .track { stroke: #2a3530; }
+    .ring .ring-fill { stroke: color-mix(in srgb, #2ecc71 calc((1 - var(--done)) * 100%), #e6c280); transition: stroke .2s; }
+    .pause-count { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 2.6rem; font-weight: 800; color: color-mix(in srgb, #2ecc71 calc((1 - var(--done)) * 100%), #e6c280); }
+    .sheet small { color: #9db1a8; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+    .finger {
+      position: absolute; width: 34px; height: 34px; translate: -50% -50%; border-radius: 50%;
+      background: rgba(255,255,255,.28); border: 2px solid rgba(255,255,255,.75); z-index: 6; opacity: 0;
+      transition: scale .12s;
+    }
+    .finger.tap { scale: .82; box-shadow: 0 0 0 10px rgba(255,255,255,.12); }
+
+    /* ---- Steps ---- */
+    .steps { counter-reset: step; }
+    .step { position: relative; padding-top: 56px; }
+    .step::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; top: 24px; left: 28px; font-family: var(--display); font-weight: 800; font-size: 0.95rem;
+      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--green); color: var(--on-green);
+    }
+    .step { padding-top: 76px; }
+
+    /* ---- Stat ---- */
+    .stat { display: grid; gap: 8px; justify-items: center; text-align: center; }
+    .stat .big { font-family: var(--display); font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 800; color: var(--gold); letter-spacing: -0.03em; line-height: 1; }
+    .privacy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 760px) { .privacy-grid { grid-template-columns: 1fr; } }
+    .verify { margin-top: 22px; padding: 16px 18px; border-radius: 16px; background: color-mix(in srgb, var(--gold) 9%, transparent); color: var(--muted); font-size: .95rem; }
+    .verify strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="pattern" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/"><img class="brand-logo" src="/assets/img/313-tech-brand-logo.svg" alt="313 Tech"></a>
+      <nav class="nav" aria-label="Main">
+        <a class="hide-sm" href="#how">How it works</a>
+        <a class="hide-sm" href="#privacy">Privacy</a>
+        <a href="/ismah/" aria-current="page">Ismah</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <span class="ar ar-title" lang="ar">عِصْمَة</span>
+          <h1>Turn every scroll into a <span class="accent">moment of Dhikr</span>.</h1>
+          <p class="lead">Ismah is an Islamic app lock for Android. Before a distracting app opens, it asks for a short Dhikr first. A small pause that brings your heart back to Allah, many times a day.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="mailto:support@313tech.org?subject=Ismah%20testing">Join the testing</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </div>
+          <p class="note">Coming to Google Play, in shā Allāh. Free, no ads, works fully offline.</p>
+        </div>
+
+        <div class="stage reveal">
+          <div class="phone" data-demo aria-label="Animation: an app is opened, the Dhikr pause appears, three taps, then the app opens" role="img">
+            <div class="screen">
+              <div class="notch"></div>
+              <div class="home" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <span></span><span class="target"></span><span></span>
+                <span></span><span></span><span></span>
+              </div>
+              <div class="feed" aria-hidden="true"><b></b><i></i><b></b><i></i><b></b></div>
+              <div class="sheet" aria-hidden="true">
+                <small>Before you continue</small>
+                <span class="ar" lang="ar">سُبْحَانَ ٱللَّٰهِ</span>
+                <div class="ring">
+                  <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46" fill="none" stroke-width="7"/><circle class="ring-fill" cx="50" cy="50" r="46" fill="none" stroke-width="7" stroke-linecap="round"/></svg>
+                  <span class="pause-count">3</span>
+                </div>
+              </div>
+              <div class="finger" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="card reveal" style="padding: clamp(32px, 6vw, 64px)">
+          <div class="stat">
+            <span class="eyebrow">Every open is a moment</span>
+            <span class="big">27,000+</span>
+            <p class="lead">times a year, if you open social apps 75 times a day. With Ismah, each one can begin with the remembrance of Allah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>Three steps. No willpower contest.</h2>
+        </div>
+        <div class="grid grid-3 steps">
+          <article class="card step reveal">
+            <h3>Choose your apps</h3>
+            <p>Pick the apps that pull you in: Instagram, YouTube, TikTok, anything.</p>
+          </article>
+          <article class="card step reveal">
+            <h3>Open one, pause</h3>
+            <p>Ismah steps in first with a short Dhikr or Istighfar. A few taps, a moment of presence.</p>
+          </article>
+          <article class="card step reveal">
+            <h3>Continue, with intention</h3>
+            <p>Then the app opens. Often you'll find you didn't need it. Either way, you remembered Allah.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Inside Ismah</span>
+          <h2>Everything for a quieter, remembering heart.</h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <h3>Dhikr app lock</h3>
+            <p>A short Dhikr before a guarded app opens. Set your own count, and an optional grace period between pauses.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Spiritual Pause</h3>
+            <p>Scrolling too long? A gentle Istighfar pause after the minutes you choose.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="5" cy="12" r="2"/></svg></div>
+            <h3>Tasbih, everywhere</h3>
+            <p>A counter with beautiful styles, a floating counter over any app, and a home-screen widget.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg></div>
+            <h3>Daily Ayah &amp; Hadith</h3>
+            <p>A verse or hadith after each pause and on your home screen, with its source.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></div>
+            <h3>Made to be calm</h3>
+            <p>Five pause designs, five Arabic fonts, light and dark. Your own duas, too.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>Private &amp; offline</h3>
+            <p>No account, no internet, no ads. What you do stays between you and your Lord.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap quote reveal">
+        <span class="ar" lang="ar">أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</span>
+        <p class="tr">“Surely in the remembrance of Allah do hearts find rest.”</p>
+        <cite>Surah Ar-Ra'd 13:28</cite>
+      </div>
+    </section>
+
+    <section id="privacy" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Privacy</span>
+          <h2>Plain answers about permissions.</h2>
+          <p class="lead">Android shows strong warnings for the permissions an app lock needs. Here is exactly what Ismah does with them.</p>
+        </div>
+        <div class="privacy-grid">
+          <div class="card reveal">
+            <h3 style="margin-bottom:18px">What Ismah does</h3>
+            <ul class="facts">
+              <li class="yes"><span class="mark">✓</span><span><strong>Usage access</strong>: notices when a guarded app opens, and counts its screen time.</span></li>
+              <li class="yes"><span class="mark">✓</span><span><strong>Display over apps</strong>: shows the Dhikr pause on top of that app.</span></li>
+              <li class="yes"><span class="mark">✓</span><span><strong>Notifications</strong>: the daily Ayah or Hadith, and a quiet note while Ismah is on.</span></li>
+              <li class="yes"><span class="mark">✓</span><span><strong>Accessibility</strong> (only on some phones, e.g. realme): notices which app is in front, nothing more.</span></li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <h3 style="margin-bottom:18px">What Ismah never does</h3>
+            <ul class="facts">
+              <li class="no"><span class="mark">✕</span><span>Read your screen, your messages, what you type or your passwords.</span></li>
+              <li class="no"><span class="mark">✕</span><span>Send anything off your phone. It has no internet permission at all.</span></li>
+              <li class="no"><span class="mark">✕</span><span>Show ads, track you, or ask who you are.</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="verify reveal"><strong>Check it yourself:</strong> open Settings → Apps → Ismah → Permissions. You won't find internet access, because Ismah doesn't have it. <a href="/ismah/privacy/">Read the full privacy policy →</a></p>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="support reveal">
+          <span class="ar" lang="ar">وَتَعَاوَنُوا عَلَى ٱلْبِرِّ وَٱلتَّقْوَىٰ</span>
+          <h2>Ismah is free, for the sake of Allah.</h2>
+          <p class="lead">“Cooperate in righteousness and piety” (5:2). If you would like a share in this work, with your dua, a word to a friend, your feedback or your wealth, here is how.</p>
+          <a class="btn btn-primary" href="/support/">Ways to support</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>© <span data-year></span> 313 Tech · Ismah</span>
+      <nav aria-label="Footer">
+        <a href="/">313 Tech</a>
+        <a href="/ismah/privacy/">Privacy policy</a>
+        <a href="/support/">Support</a>
+        <a href="mailto:support@313tech.org">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
